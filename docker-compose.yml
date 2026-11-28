@@ -2,9 +2,9 @@ services:
   api:
     build: .
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"
     environment:
-      DATABASE_URL: postgresql+psycopg://shiptrack:shiptrack@db:5432/shiptrack
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
     depends_on:
       db:
         condition: service_healthy
@@ -13,13 +13,13 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: shiptrack
-      POSTGRES_USER: shiptrack
-      POSTGRES_PASSWORD: shiptrack
+      POSTGRES_DB: ${POSTGRES_DB:-shiptrack}
+      POSTGRES_USER: ${POSTGRES_USER:-shiptrack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U shiptrack -d shiptrack"]
+      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
       interval: 5s
       timeout: 5s
       retries: 10
