@@ -51,10 +51,13 @@ The local notification adapter validates recipients and records attempts without
 ```bash
 git clone https://github.com/Morgana-Fstack/shiptrack-api.git
 cd shiptrack-api
+cp .env.example .env
+# Generate a random password: openssl rand -hex 32
+# Replace both REPLACE_WITH_RANDOM_HEX placeholders in .env with that value.
 docker compose up --build
 ```
 
-The API starts at `http://localhost:5000`.
+The API starts at `http://localhost:5000` and is bound to loopback for local development. Never commit `.env`. For an existing PostgreSQL volume, changing the environment password does not rotate the existing database role password; rotate it separately.
 
 ### Run without Docker
 
@@ -140,10 +143,13 @@ O adaptador local valida destinatários e registra tentativas sem acessar um pro
 ```bash
 git clone https://github.com/Morgana-Fstack/shiptrack-api.git
 cd shiptrack-api
+cp .env.example .env
+# Generate a random password: openssl rand -hex 32
+# Replace both REPLACE_WITH_RANDOM_HEX placeholders in .env with that value.
 docker compose up --build
 ```
 
-A API será iniciada em `http://localhost:5000`.
+A API será iniciada em `http://localhost:5000`, acessível apenas localmente. Nunca versione o `.env`. Em um volume PostgreSQL existente, alterar a senha no ambiente não altera a senha do usuário do banco; faça a rotação separadamente.
 
 ### Executar sem Docker
 
